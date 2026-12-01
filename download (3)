@@ -1,0 +1,2 @@
+# Block web access to this folder (NFR2)
+Require all denied

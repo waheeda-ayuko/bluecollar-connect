@@ -1,0 +1,32 @@
+[
+    {
+        "id": "ST28",
+        "level": "System",
+        "req": "NFR2",
+        "desc": "Session expires after the time-out period of inactivity",
+        "data": "Time-out shortened to 5 seconds for the test; client idle for 7 seconds, then opens Request a Service",
+        "expected": "Redirected to the login page",
+        "actual": "Before: HTTP 200; after idling: redirect to login.php",
+        "pass": true
+    },
+    {
+        "id": "ST29",
+        "level": "System",
+        "req": "NFR1",
+        "desc": "Response time with 5,000 provider records",
+        "data": "Database with 5014 providers; matched providers page for a plumbing request requested 30 times; provider dashboard and administrator provider list 30 times each",
+        "expected": "Each page generated in well under 3 seconds on the server",
+        "actual": "Matched providers (554 matches, 17 KB page): median 16 ms, 95th percentile 24 ms, slowest 24 ms. Provider dashboard median 2 ms. Admin provider list median 24 ms.",
+        "pass": true,
+        "raw": {
+            "providers": 5014,
+            "count": 554,
+            "bytes": 17531,
+            "median": 15.655994415283203,
+            "p95": 24.21879768371582,
+            "max": 24.452924728393555,
+            "dash_median": 2.1228790283203125,
+            "admin_median": 24.48296546936035
+        }
+    }
+]

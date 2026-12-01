@@ -1,0 +1,86 @@
+/* BlueCollar Connect – responsive layout (NFR3: usable from 360 px wide) */
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;color:#1f2933;background:#f4f6f8}
+a{color:#1d5fa8}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:#1d3b5c;color:#fff;flex-wrap:wrap}
+header.top a{color:#fff;text-decoration:none}
+.brand{font-weight:700;font-size:18px;letter-spacing:.2px}
+.topnav{display:flex;align-items:center;gap:14px;font-size:14px}
+.bell{position:relative;font-size:18px}
+.badge{position:absolute;top:-6px;right:-10px;background:#e0533d;color:#fff;border-radius:10px;font-size:11px;padding:1px 5px}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+.side{width:210px;background:#e8ecf0;padding:14px 10px;flex-shrink:0}
+.side a{display:block;padding:9px 12px;margin-bottom:4px;border-radius:6px;color:#1f2933;text-decoration:none}
+.side a.on,.side a:hover{background:#cdd6df;font-weight:600}
+.main{flex:1;padding:20px 24px;min-width:0}
+h1{font-size:22px;margin:0 0 12px}
+h3{font-size:16px;margin:14px 0 8px}
+.card{background:#fff;border:1px solid #d9dee3;border-radius:8px;padding:16px;margin-bottom:14px}
+.narrow{max-width:460px}
+.center{text-align:center}
+label{display:block;margin:8px 0;font-size:14px;color:#3e4c59}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid #c3ccd5;border-radius:6px;font:inherit;background:#fff}
+input[type=checkbox],input[type=radio]{display:inline;width:auto;margin:0 6px 0 0}
+label.check{display:flex;align-items:flex-start;gap:6px}
+.btn{display:inline-block;padding:8px 14px;border:1px solid #9aa5b1;border-radius:6px;background:#fff;color:#1f2933;font:inherit;cursor:pointer;text-decoration:none}
+.btn.primary{background:#1d5fa8;border-color:#1d5fa8;color:#fff}
+.btn.small{padding:4px 10px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.flash{padding:10px 14px;border-radius:6px;margin-bottom:12px;background:#eef3f8;border:1px solid #c7d5e4}
+.flash.error{background:#fdecea;border-color:#f3b8b0;color:#8a1f11}
+.flash.success{background:#e9f6ec;border-color:#a9d9b4;color:#185c2b}
+.muted{color:#6b7785}.small{font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.row2,.row3,.row4{display:grid;gap:10px}
+.row2{grid-template-columns:1fr 1fr}.row3{grid-template-columns:repeat(3,1fr)}.row4{grid-template-columns:repeat(4,1fr)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{margin:0}.chip input{position:absolute;opacity:0}
+.chip span{display:inline-block;padding:6px 12px;border:1px solid #9aa5b1;border-radius:16px;background:#fff;cursor:pointer}
+.chip input:checked+span{background:#1d5fa8;color:#fff;border-color:#1d5fa8}
+.match{display:flex;align-items:center;gap:14px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#cdd6df;display:flex;align-items:center;justify-content:center;font-weight:700;color:#3e4c59;flex-shrink:0}
+.avatar.big{width:90px;height:90px;font-size:34px;margin:0 auto 8px}
+.grow{flex:1;min-width:0}
+.why{margin-top:4px;font-size:13.5px;color:#3e4c59}
+.stars{color:#e0a100;letter-spacing:1px}
+.tag{display:inline-block;padding:1px 8px;border:1px solid #c3ccd5;border-radius:10px;font-size:12px;margin-left:4px}
+.tag.ok{border-color:#7cc08d;color:#185c2b}
+.score{text-align:center;min-width:80px}.score small{display:block;color:#6b7785}.score b{font-size:22px}
+.actions{display:flex;flex-direction:column;gap:6px}
+table.list{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d9dee3;margin-bottom:14px}
+table.list th,table.list td{padding:8px 10px;border-bottom:1px solid #e4e8ec;text-align:left;font-size:14px;vertical-align:top}
+table.list th{background:#eef1f4}
+tr.dim td{color:#9aa5b1}
+table.kv{margin:10px auto;text-align:left}table.kv th{padding:3px 10px;color:#6b7785;font-weight:500}
+.pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;background:#eef1f4;border:1px solid #c3ccd5}
+.pill.pending,.pill.open{background:#fff6e0;border-color:#f0cf7a}
+.pill.accepted,.pill.verified,.pill.active{background:#e6f0fb;border-color:#9cc0e8}
+.pill.completed{background:#e9f6ec;border-color:#a9d9b4}
+.pill.cancelled,.pill.rejected,.pill.declined{background:#fdecea;border-color:#f3b8b0}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs a{padding:5px 12px;border:1px solid #c3ccd5;border-radius:16px;text-decoration:none;color:#1f2933;background:#fff}
+.tabs a.on{background:#1d5fa8;color:#fff;border-color:#1d5fa8}
+form.inline{display:inline}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:6px}
+.stats .card{text-align:center;padding:12px}.stats b{display:block;font-size:24px}.stats span{font-size:13px;color:#6b7785}
+.toggle{margin-top:6px;padding:6px 16px;border-radius:16px;border:1px solid #9aa5b1;background:#eef1f4;font:inherit;cursor:pointer}
+.toggle.on{background:#2e8b57;color:#fff;border-color:#2e8b57}
+.toolbar{display:flex;gap:8px;margin:10px 0}.toolbar input{flex:1;width:auto;margin:0}.toolbar select{width:auto;margin:0}
+.rate{display:flex;flex-direction:row-reverse;justify-content:flex-end;font-size:28px}
+.rate input{display:none}.rate label{color:#c3ccd5;cursor:pointer;margin:0 2px}
+.rate input:checked~label,.rate label:hover,.rate label:hover~label{color:#e0a100}
+.price{font-size:22px;font-weight:700;margin:4px 0}
+.unread{font-weight:600}
+.login{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;max-width:980px;margin:20px auto}
+.login-hero{background:#e8ecf0;border-radius:10px;padding:40px 30px;min-height:300px}
+.login-hero h1{font-size:26px}
+@media (max-width:760px){
+  .wrap{flex-direction:column}
+  .side{width:auto;display:flex;overflow-x:auto;gap:4px;padding:8px}
+  .side a{white-space:nowrap;margin:0}
+  .main{padding:14px}
+  .grid2,.login,.row3,.row4{grid-template-columns:1fr}
+  .match{flex-wrap:wrap}.actions{flex-direction:row}
+  .login-hero{min-height:0;padding:20px}
+  table.list{display:block;overflow-x:auto}
+}

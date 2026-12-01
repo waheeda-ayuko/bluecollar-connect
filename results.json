@@ -1,0 +1,332 @@
+[
+    {
+        "id": "UT01",
+        "level": "Unit",
+        "req": "FR5",
+        "desc": "Match score calculation reproduces the worked example in Table 4.3",
+        "data": "A: 1.2 km, 4.8, 6 yrs, Diploma; B: 2.8 km, 4.2, 4 yrs, Certificate; C: 4.5 km, 3.9, 3 yrs, Certificate",
+        "expected": "Scores 90, 73 and 62",
+        "actual": "Scores 90, 73 and 62",
+        "pass": true
+    },
+    {
+        "id": "UT02",
+        "level": "Unit",
+        "req": "FR5",
+        "desc": "Haversine distance for one degree of longitude at the equator",
+        "data": "(0°, 0°) to (0°, 1°)",
+        "expected": "111.2 km",
+        "actual": "111.2 km",
+        "pass": true
+    },
+    {
+        "id": "UT03",
+        "level": "Unit",
+        "req": "FR5",
+        "desc": "Neutral rating for providers with fewer than three ratings",
+        "data": "avg 5.0 with 2 ratings; avg 4.2 with 5 ratings",
+        "expected": "3.0 and 4.2",
+        "actual": "3 and 4.2",
+        "pass": true
+    },
+    {
+        "id": "UT04",
+        "level": "Unit",
+        "req": "NFR5",
+        "desc": "Weights that do not add up to 1 are scaled proportionally",
+        "data": "Stored weights 3, 3, 2, 2",
+        "expected": "0.30, 0.30, 0.20, 0.20",
+        "actual": "0.30, 0.30, 0.20, 0.20",
+        "pass": true
+    },
+    {
+        "id": "UT05",
+        "level": "Unit",
+        "req": "NFR2",
+        "desc": "Passwords are stored as salted hashes",
+        "data": "Password \"Demo@2026\" hashed twice",
+        "expected": "Hash differs from the password and between runs; correct password verifies, wrong one does not",
+        "actual": "bcrypt hash; different salts; verification correct",
+        "pass": true
+    },
+    {
+        "id": "UT06",
+        "level": "Unit",
+        "req": "FR2",
+        "desc": "Basic plan allows three requests per period and then blocks new requests",
+        "data": "Client on Basic plan submits four requests",
+        "expected": "Remaining 3 → 0; fourth request refused",
+        "actual": "Remaining 3 → 0; fourth request refused",
+        "pass": true
+    },
+    {
+        "id": "ST01",
+        "level": "System",
+        "req": "FR1",
+        "desc": "Client registers with valid details",
+        "data": "Test Client, testclient@example.com, 0711222333, Kilimani, Secret123",
+        "expected": "Account and client record created; redirected to login",
+        "actual": "Account created; redirect to login.php",
+        "pass": true
+    },
+    {
+        "id": "ST02",
+        "level": "System",
+        "req": "FR1, NFR4",
+        "desc": "Registration rejects invalid input",
+        "data": "Email \"bad-email\", phone \"12345\", password \"short\", mismatched confirmation, no area, no consent",
+        "expected": "Six specific error messages; no account created",
+        "actual": "6 of 6 messages shown; accounts created: 0",
+        "pass": true
+    },
+    {
+        "id": "ST03",
+        "level": "System",
+        "req": "FR1",
+        "desc": "Client logs in with correct details",
+        "data": "jane@example.com \/ Demo@2026, role Client",
+        "expected": "Redirected to the client home page (Request a Service)",
+        "actual": "Redirect to index.php → request.php",
+        "pass": true
+    },
+    {
+        "id": "ST04",
+        "level": "System",
+        "req": "FR1",
+        "desc": "Login with a wrong password is refused",
+        "data": "jane@example.com \/ wrongpass",
+        "expected": "Message \"The email or password is incorrect\"; no session",
+        "actual": "Error message shown; stayed on login page",
+        "pass": true
+    },
+    {
+        "id": "ST05",
+        "level": "System",
+        "req": "NFR2",
+        "desc": "SQL injection attempt on the login form",
+        "data": "Email and password: ' OR '1'='1",
+        "expected": "Login refused; no database error",
+        "actual": "Login refused; HTTP 200",
+        "pass": true
+    },
+    {
+        "id": "ST06",
+        "level": "System",
+        "req": "FR1",
+        "desc": "A client cannot log in through the administrator role",
+        "data": "jane@example.com \/ Demo@2026, role Administrator",
+        "expected": "Login refused with a role message",
+        "actual": "Refused: account is not registered as an admin",
+        "pass": true
+    },
+    {
+        "id": "ST07",
+        "level": "System",
+        "req": "FR1, NFR2",
+        "desc": "Role-based access: a logged-in client opens an administrator page",
+        "data": "GET admin_providers.php as Jane (client)",
+        "expected": "HTTP 403 \"Access denied\"",
+        "actual": "HTTP 403 Access denied",
+        "pass": true
+    },
+    {
+        "id": "ST08",
+        "level": "System",
+        "req": "FR1",
+        "desc": "Pages require login",
+        "data": "GET request.php without logging in",
+        "expected": "Redirected to login.php",
+        "actual": "Redirect to login.php",
+        "pass": true
+    },
+    {
+        "id": "ST09",
+        "level": "System",
+        "req": "NFR2",
+        "desc": "Forms reject posts without a valid CSRF token",
+        "data": "POST subscription.php with no token",
+        "expected": "HTTP 400; nothing saved",
+        "actual": "HTTP 400",
+        "pass": true
+    },
+    {
+        "id": "ST10",
+        "level": "System",
+        "req": "FR2",
+        "desc": "A client without a plan cannot request a service",
+        "data": "New client Test Client opens Request a Service",
+        "expected": "Message asking the client to choose a plan; Find providers button disabled",
+        "actual": "Message shown; button disabled",
+        "pass": true
+    },
+    {
+        "id": "ST11",
+        "level": "System",
+        "req": "FR2, FR7",
+        "desc": "Premium plan: M-PESA code check and administrator confirmation",
+        "data": "Code \"ABC\", then \"QKX5T2B7MN\"; administrator confirms",
+        "expected": "Short code refused; valid code saved as Pending; Active after confirmation with unlimited requests",
+        "actual": "Short code refused; status Pending → Active; remaining unlimited",
+        "pass": true
+    },
+    {
+        "id": "ST12",
+        "level": "System",
+        "req": "FR3, NFR2",
+        "desc": "Provider uploads documents; disguised and oversized files are refused",
+        "data": "Valid cv.pdf; a PHP script renamed fake.pdf; a 2.2 MB PDF",
+        "expected": "Valid PDF stored (1 new document); fake file and large file refused with messages",
+        "actual": "1 new document(s); fake file refused; large file refused",
+        "pass": true
+    },
+    {
+        "id": "ST13",
+        "level": "System",
+        "req": "NFR2",
+        "desc": "Uploaded documents cannot be opened directly from the web",
+        "data": "GET \/storage\/uploads\/c182f355c2333263ab457fe6.pdf without logging in",
+        "expected": "Not found (HTTP 404); file only reachable by an administrator",
+        "actual": "HTTP 404",
+        "pass": true
+    },
+    {
+        "id": "ST14",
+        "level": "System",
+        "req": "FR4, NFR4",
+        "desc": "Service request form rejects incomplete or invalid input",
+        "data": "No service, no area, description \"Leak\", date 2020-01-01",
+        "expected": "Four specific error messages; no request saved",
+        "actual": "4 of 4 messages shown",
+        "pass": true
+    },
+    {
+        "id": "ST15",
+        "level": "System",
+        "req": "FR4, FR5",
+        "desc": "Plumbing request in Kilimani returns eligible plumbers ranked by match score",
+        "data": "Plumber, Kilimani, tomorrow morning, no preferences. Seeded plumbers include one unverified (Kevin), one unavailable (Daniel) and one 14 km away (Samuel)",
+        "expected": "Peter, James, Brian in that order; Kevin, Daniel and Samuel excluded",
+        "actual": "Peter Otieno 90%; James Mwangi 74%; Brian Kiptoo 63%; excluded providers not shown",
+        "pass": true
+    },
+    {
+        "id": "ST16",
+        "level": "System",
+        "req": "FR4, FR5",
+        "desc": "Optional preferences filter the matched providers",
+        "data": "Plumber, Kilimani, minimum qualification Diploma, minimum rating 4.5",
+        "expected": "Only Peter Otieno (Diploma, 4.8) listed",
+        "actual": "Peter Otieno",
+        "pass": true
+    },
+    {
+        "id": "ST17",
+        "level": "System",
+        "req": "NFR2",
+        "desc": "Text entered by users is escaped before display (XSS)",
+        "data": "Description: <script>alert(1)<\/script> broken tap…",
+        "expected": "Shown as text; script not executed",
+        "actual": "Displayed as &lt;script&gt;… text",
+        "pass": true
+    },
+    {
+        "id": "ST18",
+        "level": "Integration",
+        "req": "FR6, NFR4",
+        "desc": "Client sends the request to the top provider",
+        "data": "Request #56 sent to Peter Otieno",
+        "expected": "Assignment Pending, request Assigned (same transaction); provider receives a notification",
+        "actual": "Assignment Pending (score 89.92); request Assigned; notifications +1",
+        "pass": true
+    },
+    {
+        "id": "ST19",
+        "level": "Integration",
+        "req": "FR6",
+        "desc": "Provider rejects a request; client can choose another provider",
+        "data": "Peter rejects request #56",
+        "expected": "Assignment Rejected; request back to Open; client notified; Peter no longer listed for this request",
+        "actual": "Assignment Rejected; request Open; client notified: \"Your request #56 (Plumber) was declined. You can choose ano…\"; list now: James Mwangi, Brian Kiptoo",
+        "pass": true
+    },
+    {
+        "id": "ST20",
+        "level": "Integration",
+        "req": "FR6, FR5",
+        "desc": "Provider accepts; a provider with an accepted job is not matched again for that date",
+        "data": "James accepts request #56; another client requests a plumber for the same date",
+        "expected": "Assignment Accepted; client notified; James absent from the second list",
+        "actual": "Assignment Accepted; second list: Peter Otieno, Brian Kiptoo",
+        "pass": true
+    },
+    {
+        "id": "ST21",
+        "level": "Integration",
+        "req": "FR6",
+        "desc": "Provider completes the job; client rates it; average rating is updated",
+        "data": "James marks the job completed; Jane gives 5 stars, then tries to rate again",
+        "expected": "Assignment Completed; average 4.20 from 5 ratings becomes 4.33 from 6; second rating refused",
+        "actual": "Assignment Completed; average 4.20 (5) → 4.33 (6); second rating refused",
+        "pass": true
+    },
+    {
+        "id": "ST22",
+        "level": "Integration",
+        "req": "FR6",
+        "desc": "Client cancels a request that is still Pending",
+        "data": "Request #58 sent to Peter, then cancelled",
+        "expected": "Request Cancelled; pending assignment closed",
+        "actual": "Request Cancelled; assignment Rejected",
+        "pass": true
+    },
+    {
+        "id": "ST23",
+        "level": "System",
+        "req": "FR7",
+        "desc": "Administrator verifies a pending provider",
+        "data": "Administrator clicks Verify for Kevin Ouma",
+        "expected": "Status Verified; Kevin now appears in matching results; Kevin notified",
+        "actual": "Status Verified; Kevin listed",
+        "pass": true
+    },
+    {
+        "id": "ST24",
+        "level": "System",
+        "req": "FR7",
+        "desc": "Administrator deactivates a provider account",
+        "data": "Administrator clicks Deactivate for Brian Kiptoo; Brian tries to log in",
+        "expected": "Login refused; Brian removed from matching results",
+        "actual": "Login refused (deactivated); Brian not listed",
+        "pass": true
+    },
+    {
+        "id": "ST25",
+        "level": "System",
+        "req": "FR7, NFR5",
+        "desc": "Administrator adds a new service category without code changes",
+        "data": "New service \"Painter\"",
+        "expected": "Painter appears on the client request form",
+        "actual": "Painter shown on the request form",
+        "pass": true
+    },
+    {
+        "id": "ST26",
+        "level": "System",
+        "req": "FR7, NFR5",
+        "desc": "Administrator changes the matching weights and maximum distance",
+        "data": "Weights 0.1, 0.1, 0.1, 0.7 and 20 km; then defaults restored",
+        "expected": "Weights saved; providers with higher qualifications move up; Samuel (14 km) now eligible; defaults restored",
+        "actual": "Saved 0.1\/0.1\/0.1\/0.7, 20 km; order: Peter Otieno, Samuel Njoroge, James Mwangi, Brian Kiptoo, Kevin Ouma; restored 0.3\/0.3\/0.2\/0.2",
+        "pass": true
+    },
+    {
+        "id": "ST27",
+        "level": "System",
+        "req": "FR7",
+        "desc": "Reports show figures that match the database",
+        "data": "Administrator opens Reports",
+        "expected": "Service requests 56; completed jobs 53",
+        "actual": "Service requests 56; completed jobs 53",
+        "pass": true
+    }
+]
